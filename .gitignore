@@ -28,3 +28,9 @@ dist/
 *.pem
 local.properties
 *.log
+
+# 构建日志
+build_log.txt
+apk_build.log
+apk_err.log
+
