@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "whale-love-character-airs",
+  "title": "深海恋人·角色卡 (AIRS)",
+  "description": "「深海恋人」创意工坊角色卡的数据规范。每个角色是一个 AIRS 文件夹，内含 character.json 与可选 avatar.png。任何 AI 或开发者可按此生成可导入的角色。",
+  "type": "object",
+  "required": ["id", "name", "avatar", "greeting", "systemPrompt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "唯一标识，同时作为 AIRS 文件夹名。仅用英文字母、数字、下划线，如 whale_dafeiyu。",
+      "pattern": "^[A-Za-z0-9_\\-]+$"
+    },
+    "name": { "type": "string", "description": "角色显示名。" },
+    "gender": {
+      "type": "string",
+      "description": "性别，如 女 / 男。",
+      "default": ""
+    },
+    "avatar": {
+      "type": "string",
+      "description": "头像 emoji，作为无 png 时的兜底显示。"
+    },
+    "avatarFile": {
+      "type": "string",
+      "description": "AIRS 文件夹内的头像文件名（通常为 avatar.png）。存在时用 png 图片做头像（要求正方形、有人脸）。",
+      "default": "avatar.png"
+    },
+    "tagline": { "type": "string", "description": "口头禅 / 签名，显示在角色名下方。", "default": "" },
+    "greeting": {
+      "type": "string",
+      "description": "首次见面问候语。支持用〔 〕括起心声段落。"
+    },
+    "lang": {
+      "type": "string",
+      "description": "默认语言。zh=中文，ja=日语。",
+      "enum": ["zh", "ja"],
+      "default": "zh"
+    },
+    "ttsVoice": {
+      "type": "string",
+      "description": "TTS 语音标识，如 ja-JP。",
+      "default": "ja-JP"
+    },
+    "relationship": { "type": "string", "description": "与用户的关系，如 恋人 / 女朋友 / 学姐。", "default": "" },
+    "appearance": { "type": "string", "description": "外观描述。", "default": "" },
+    "personality": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "性格标签，如 [傲娇, 贪吃, 嘴硬心软]。",
+      "default": []
+    },
+    "backstory": { "type": "string", "description": "背景故事。", "default": "" },
+    "likes": { "type": "array", "items": { "type": "string" }, "description": "喜欢的事物。", "default": [] },
+    "dislikes": { "type": "array", "items": { "type": "string" }, "description": "讨厌的事物。", "default": [] },
+    "speechStyle": { "type": "string", "description": "说话风格描述。", "default": "" },
+    "catchphrases": { "type": "array", "items": { "type": "string" }, "description": "口头禅列表。", "default": [] },
+    "userNickname": { "type": "string", "description": "对用户的称呼。", "default": "" },
+    "thoughtSyntax": {
+      "type": "string",
+      "description": "心声语法说明，告诉 AI 用〔 〕括起内心想法单独成行。",
+      "default": ""
+    },
+    "japaneseFlavor": { "type": "string", "description": "日语风味示例。", "default": "" },
+    "themeColor": { "type": "string", "description": "主题色 #RRGGBB。", "default": "#0E7C7B" },
+    "systemPrompt": {
+      "type": "string",
+      "description": "系统人设。驱动 AI 扮演角色的核心文本，应包含：身份、性格、口头禅、说话风格、心声语法、对用户称呼、语言、扮演约束。"
+    },
+    "affection": { "type": "integer", "minimum": 0, "default": 0, "description": "初始亲密度。" },
+    "maxAffection": { "type": "integer", "minimum": 1, "default": 100, "description": "亲密度上限。" },
+    "tags": { "type": "array", "items": { "type": "string" }, "description": "分类标签。", "default": [] },
+    "feedItems": {
+      "type": "array",
+      "description": "可投喂的食物（好感互动）。",
+      "items": {
+        "type": "object",
+        "required": ["name", "emoji"],
+        "properties": {
+          "name": { "type": "string", "description": "食物名，如 小鱼干。" },
+          "emoji": { "type": "string", "description": "食物 emoji，如 🐟。" },
+          "affection": { "type": "integer", "minimum": 0, "default": 2, "description": "投喂后增加的好感值。" }
+        }
+      },
+      "default": []
+    }
+  }
+}

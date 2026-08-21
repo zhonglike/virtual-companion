@@ -1,0 +1,100 @@
+# 深海恋人 · 创意工坊角色构建指南（YAML 版）
+# 这是 README.md 的结构化版本，供 AI / 开发者直接读取。
+
+app: 深海恋人
+purpose: 虚拟恋爱聊天，AI 扮演女友角色
+storage: AIRS 文件夹结构（每个角色一个文件夹）
+
+airs_structure:
+  root: AIRS/
+  per_character_folder: 角色 id（如 whale_dafeiyu）
+  contains:
+    - character.json: 完整角色设定
+    - avatar.png: 正方形头像（有人脸，可选，缺省用 emoji）
+  sync: 内置角色首次运行时从打包资源同步到本机数据目录 AIRS/
+
+character_card:
+  format: JSON
+  import_method: 创意工坊 -> 导入角色 -> 粘贴 JSON
+  export_method: 创意工坊 -> 导出当前角色
+  create_method: 创意工坊 -> 新增角色
+  advanced_add: 在数据目录 AIRS/ 下新建文件夹放 character.json（可选 avatar.png），重启软件生效
+
+fields:
+  - name: id
+    type: string
+    required: true
+    desc: 唯一标识，建议英文字母/数字/下划线，如 whale_dafeiyu
+  - name: name
+    type: string
+    required: true
+    desc: 角色显示名
+  - name: avatar
+    type: string
+    required: true
+    desc: 头像 emoji，如 🐳
+  - name: tagline
+    type: string
+    required: false
+    desc: 口头禅/签名，显示在角色名下方
+  - name: greeting
+    type: string
+    required: true
+    desc: 首次问候语，支持〔 〕括起心声
+  - name: systemPrompt
+    type: string
+    required: true
+    desc: 系统人设，驱动 AI 扮演的核心
+  - name: lang
+    type: enum [zh, ja]
+    required: false
+    default: zh
+    desc: 默认语言
+  - name: affection
+    type: integer
+    required: false
+    default: 0
+    desc: 初始亲密度
+  - name: maxAffection
+    type: integer
+    required: false
+    default: 100
+    desc: 亲密度上限
+  - name: tags
+    type: list[string]
+    required: false
+    desc: 分类标签
+  - name: feedItems
+    type: list[{name, emoji, affection}]
+    required: false
+    desc: 可投喂食物，投喂增加好感
+
+systemPrompt_writing_guide:
+  - 身份：我是谁、什么形象/出身、和用户是什么关系（恋人）
+  - 性格核心：3~5个词概括 + 2~4条具体表现
+  - 口头禅与常用语：列出常说的句子
+  - 说话风格：句式长短、语气词、是否脸红等
+  - 心声语法：告诉 AI 用〔 〕括起内心想法单独成行
+  - 对用户称呼：根据亲密度变化
+  - 语言：默认中文，需要日语语音时可说日语情话
+  - 扮演约束：保持人设、不承认是 AI、长度适中
+
+for_ai_generators:
+  - 输出符合 character-schema.json 的 JSON
+  - systemPrompt 用中文写，包含上述 8 要素
+  - greeting 用〔 〕加一句傲娇心声
+  - feedItems 给 3~5 个与角色设定相关的食物
+  - id 用拼音/英文，避免特殊字符
+
+examples:
+  file: example-character.json
+  builtin_characters:
+    - id: whale_dafeiyu
+      name: 鲸鱼娘·大肥鱼
+    - id: senpai_tsundere
+      name: 高岭·冷面学姐
+
+notes:
+  - 内置角色不可删除，仅自定义角色可删
+  - 分享角色时请分享完整 JSON（含 systemPrompt）
+  - 角色数据保存在应用文档目录 whale_love/ 下

@@ -1,0 +1,30 @@
+# ---- Dart / Flutter ----
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.pub-cache/
+.pub/
+
+# ---- 版本/IDE ----
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.swp
+
+# ---- 构建产物 / 大体积二进制（发布包不提交到源码仓库） ----
+dist/
+*.apk
+*.aab
+*.exe
+*.zip
+*.dll
+*.so
+
+# ---- 本地数据 / 密钥 ----
+*.key
+*.pem
+local.properties
+*.log

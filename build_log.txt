@@ -1,0 +1,14 @@
+
+Building Windows application...                                 
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: 命令“setlocal [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: E:\VS2022\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -DBUILD_TYPE=Release -P cmake_install.cmake [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: if %errorlevel% neq 0 goto :cmEnd [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: :cmEnd [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: :cmErrorLevel [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: exit /b %1 [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: :cmDone [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: if %errorlevel% neq 0 goto :VCEnd [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+E:\VS2022\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: :VCEnd”已退出，代码为 1。 [E:\deepseekgal\build\windows\x64\INSTALL.vcxproj]
+Building Windows application...                                    13.8s
+Build process failed.
