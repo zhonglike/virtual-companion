@@ -34,3 +34,6 @@ build_log.txt
 apk_build.log
 apk_err.log
 
+# 本地构建工具（我下载的 nuget，用于 flutter_tts Windows 构建）
+tools/nuget.exe
+
